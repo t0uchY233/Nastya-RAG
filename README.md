@@ -1,28 +1,31 @@
-# Mini RAG Service
+# Личный трекер привычек (MVP)
 
-This project provides a minimal retrieval augmented generation (RAG) CLI.
-It answers questions based on a small set of facts and avoids hallucination
-by returning `is_known=false` when a fact is not confidently retrieved.
+Небольшое приложение на **Python + Streamlit + SQLite** для ежедневного трекинга привычек.
 
-## Setup
+## Что умеет MVP
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r mini_rag/requirements.txt
-cp .env.example .env  # add your OPENAI_API_KEY
-```
+- создавать привычки (название и описание);
+- показывать список привычек на сегодня;
+- отмечать выполнение привычки чекбоксом;
+- сохранять прогресс локально в SQLite (`data/habits.db`).
 
-## Usage
+## Запуск одной командой
 
 ```bash
-python mini_rag/qa_rag_nastya.py "<your question>"
+./run.sh
 ```
 
-The script prints a JSON object following the `Answer` schema.
+Скрипт автоматически:
+1. создаёт `.venv` (если его ещё нет),
+2. устанавливает зависимости,
+3. запускает Streamlit-приложение.
 
-## Files
+После запуска открой ссылку из консоли (обычно `http://localhost:8501`).
 
-- `mini_rag/facts.jsonl` – list of facts used for retrieval.
-- `mini_rag/qa_rag_nastya.py` – main CLI script.
-- `mini_rag/logs/requests.log` – request log (created on first run).
+## Структура
+
+- `streamlit_app.py` — точка входа интерфейса;
+- `app/db.py` — инициализация и подключение к SQLite;
+- `app/services.py` — операции с привычками и отметками выполнения;
+- `app/models.py` — простые модели данных;
+- `run.sh` — запуск проекта одной командой.
